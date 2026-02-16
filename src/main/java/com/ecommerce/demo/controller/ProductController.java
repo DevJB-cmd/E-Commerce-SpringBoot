@@ -1,0 +1,52 @@
+package com.ecommerce.demo.controller;
+
+import com.ecommerce.demo.Services.ProductService;
+import com.ecommerce.demo.entity.Product;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+
+import java.util.List;
+
+@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/products/")
+public class ProductController {
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @PostMapping("save")
+    public ResponseEntity<Product> create(@RequestBody Product product) {
+        Product saved = productService.save(product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+
+    @GetMapping("findAll")
+    public List<Product> list() {
+        return productService.findAll();
+    }
+
+    @PutMapping("update/{id}")
+    public ResponseEntity<Product> update(
+            @PathVariable("id") long id,
+            @RequestBody Product product) {
+
+        Product update = productService.update(product, id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(update);
+    }
+
+    @DeleteMapping("delete/{id}")
+    public void delete(@PathVariable("id") long id) {
+        productService.delete(id);
+    }
+
+    @GetMapping("findById/{id}")
+    public ResponseEntity<Product> getById(@PathVariable("id") long id) {
+        Product productFind = productService.findById(id);
+        return ResponseEntity.status(HttpStatus.OK).body(productFind);
+    }
+}

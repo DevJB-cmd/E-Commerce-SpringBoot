@@ -1,0 +1,6 @@
+package com.ecommerce.demo.dto;
+
+public class LoginRequest {
+    public String email;
+    public String password;
+}

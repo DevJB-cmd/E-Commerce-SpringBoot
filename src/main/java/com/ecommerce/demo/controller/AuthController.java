@@ -32,7 +32,7 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest req){
         if (userRepo.findByEmail(req.email).isPresent()) {
-            return ResponseEntity.badRequest().body("Email already in use");
+            return ResponseEntity.badRequest().body("Adresse e-mail déjà utilisée");
         }
         User u = new User();
         u.setEmail(req.email);
@@ -55,7 +55,7 @@ public class AuthController {
             u.setPassword(null);
             return ResponseEntity.ok(new AuthResponse(token, u));
         } catch (BadCredentialsException ex) {
-            return ResponseEntity.status(401).body("Invalid credentials");
+            return ResponseEntity.status(401).body("Identifiants invalides");
         }
     }
 }

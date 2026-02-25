@@ -80,7 +80,9 @@ public class SecurityConfig {
                                 "/actuator/**",
                                 "/public/**",
                                 "/categories/**",
-                                "/products/**"
+                                "/products/**",
+                                "/subcategories/**",
+                                "/providers/**"
                         ).permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/users/findAll", "/users/findById/**",
@@ -90,6 +92,7 @@ public class SecurityConfig {
                                 "/clients/findAll", "/clients/findById/**",
                                 "/drivers/findAll", "/drivers/findById/**"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/providers/save").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
